@@ -1,119 +1,160 @@
-<!-- <p align="center">
-  <img src="assets/logo.png" alt="Doctor Meds Logo" style="width:80%; max-width:1000px; min-width:300px;" />
-</p> -->
+# MediCare – MERN Patient Management System
 
-# MediCare - MERN Patient Management System
-
-![Node.js](https://img.shields.io/badge/Node.js-18.x-green)
-![MongoDB](https://img.shields.io/badge/MongoDB-6.0+-brightgreen)
-![Express](https://img.shields.io/badge/Express-4.x-lightgrey)
-
-> A complete MERN-based Patient Management System for managing hospital operations, appointments, prescriptions, user roles, doctor schedules, and more.
+A full-stack healthcare management platform designed to simplify hospital operations through patient management, doctor scheduling, appointment booking, prescription management, and role-based access control.
 
 🌐 **Live Demo:** https://medicare-seven-phi.vercel.app/
+
+💻 **Repository:** https://github.com/vanshvj2005/Medi-Care
 
 ---
 
 ## Overview
 
-MediCare is designed to streamline hospital workflows by enabling efficient management of patients, doctors, and administrative tasks. It ensures secure access, organized records, and smooth communication between stakeholders.
+MediCare is a MERN-based Patient Management System that streamlines interactions between patients, doctors, and administrators.
 
----
+The platform provides secure authentication, organized patient records, doctor availability management, appointment workflows, and prescription tracking through a centralized application.
 
 ## Features
 
--  JWT-based user authentication and authorization
--  Role-based access for Admins, Doctors, and Patients
--  Doctor schedule setup and availability checking
--  Book, view, cancel patient appointments
--  Generate and track prescriptions
--  Secure patient record management
--  Input validation with express-validator
--  Centralized error handling and logging
--  Postman-ready API endpoints
--  Swagger documentation for API testing
+- **Authentication:** JWT-based authentication and authorization.
+- **Role-Based Access:** Separate access for Admins, Doctors, and Patients.
+- **Doctor Management:** Doctor schedules and availability management.
+- **Appointment Management:** Book, view, and cancel appointments.
+- **Prescription Management:** Generate and track patient prescriptions.
+- **Patient Records:** Secure management of patient information.
+- **Input Validation:** Request validation using express-validator.
+- **Error Handling:** Centralized error handling and logging.
+- **API Documentation:** Swagger documentation and Postman-ready endpoints.
+- **CI/CD:** GitHub Actions workflow integration.
 
----
+## Technology Stack
 
-## Technologies Used 
+| Category | Technologies |
+|---|---|
+| Backend | Node.js, Express.js |
+| Frontend | React.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| Validation | express-validator |
+| Configuration | dotenv |
+| Development | nodemon |
+| API Documentation | Swagger, Postman |
+| CI/CD | GitHub Actions |
 
-- **Backend**: Node.js, Express.js
-- **Database**: MongoDB with Mongoose
-- **Authentication**: JWT, bcrypt
-- **Dev Tools**: dotenv, nodemon, express-validator
-- **Docs**: Swagger, Postman
-- **CI/CD**: GitHub Actions
+## Project Structure
 
----
+```text
+Medi-Care/
+│
+├── backend/
+│   ├── models/
+│   ├── routes/
+│   ├── createAdmin.js
+│   ├── server.js
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── ml-model-api/
+│   ├── index.html
+│   └── package.json
+│
+├── .github/
+│   └── workflows/
+│
+├── assets/
+├── Requirements.txt
+└── README.md
+```
 
 ## Installation & Setup
 
-### 1. Clone the repository:
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Anurag-3112/DOCTOR_MEDS.git
-cd DOCTOR_MEDS
+git clone https://github.com/vanshvj2005/Medi-Care.git
+cd Medi-Care
 ```
-### 2. Setup the backend:
+
+### 2. Setup the backend
 
 ```bash
 cd backend
 npm install
 ```
-### 3. Configure backend environment variables: Create a .env file inside the backend/ folder and add the following:
+
+### 3. Configure environment variables
+
+Create a `.env` file inside the `backend/` directory:
 
 ```env
 PORT=5001
 MONGODB_URI=mongodb://localhost:27017/doctor_meds
 JWT_SECRET=your_jwt_secret
 ```
-Note: Replace the values with your own credentials. Never commit your .env file to version control.
 
-### 4. Start the backend development server:
+Replace the example values with your actual configuration. Never commit credentials or secrets.
+
+### 4. Start the backend
 
 ```bash
 npm run dev
 ```
-### 5. Setup the frontend (in a new terminal):
+
+### 5. Setup the frontend
+
+Open another terminal:
 
 ```bash
 cd frontend
 npm install
 ```
-### 6. Start the frontend development server:
+
+### 6. Start the frontend
 
 ```bash
 npm run dev
 ```
 
-## 📂 Project Structure
-```
-│
-DOCTOR_MEDS/
-├── backend/
-│ ├── models/ # Mongoose schemas
-│ ├── node_modules/ # Backend dependencies
-│ ├── routes/ # Express routes
-│ ├── createAdmin.js # Script to create initial admin user
-│ ├── .env # Environment variables file
-│ ├── server.js # Entry point for backend
-│ └── package.json # Backend dependencies and scripts
-│
-├── frontend/
-│ ├── src/ # React application source code
-│ ├── ml-model-api/
-│ ├── node_modules/ # Frontend dependencies
-│ ├── public/ # Static files
-│ ├── index.html # Main HTML template
-│ └── package.json # Frontend dependencies and scripts
-│
-└── README.md # Project documentation
-```
+Open the local frontend URL provided by Vite.
 
-## 📬 Contact
+## Application Workflow
 
-For any queries, feedback, or collaboration opportunities, feel free to reach out:
+1. Users authenticate through the login system.
+2. Access is controlled according to user roles.
+3. Patients can manage appointments and view their records.
+4. Doctors manage schedules and patient-related workflows.
+5. Administrators manage hospital operations.
+6. Prescriptions and appointment information are maintained through the platform.
 
-👤 **Anurag Kumar**  
-📧 Email: [email_to_anurag](mailto:kumar.anurag.connect@gmail.com)  
-🔗 GitHub: [@Anurag-3112](https://github.com/Anurag-3112)
+## Security & Backend Design
+
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Role-based authorization.
+- Input validation using express-validator.
+- Centralized error handling.
+- Environment-based configuration.
+
+## Future Improvements
+
+- Appointment conflict prevention and concurrency handling.
+- Automated appointment reminders.
+- Enhanced patient analytics.
+- Improved doctor availability management.
+- Expanded automated integration testing.
+
+## Live Application
+
+**MediCare:** https://medicare-seven-phi.vercel.app/
+
+**GitHub:** https://github.com/vanshvj2005/Medi-Care
+
+---
+
+## Project Attribution
+
+This repository is maintained and extended by **Vansh Jain**.
+
+The project builds upon an existing implementation. Original source-code attribution and applicable licence terms should be retained.
