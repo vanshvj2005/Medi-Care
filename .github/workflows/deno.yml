@@ -1,0 +1,47 @@
+name: Node.js CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      # Install backend dependencies
+      - name: Install backend dependencies
+        run: |
+          cd backend
+          npm install
+
+      # Install frontend dependencies
+      - name: Install frontend dependencies
+        run: |
+          cd frontend
+          npm install
+
+      # Optional: Run lint (if ESLint configured)
+      - name: Run lint
+        run: |
+          cd backend && npm run lint || true
+          cd ../frontend && npm run lint || true
+
+      # Optional: Run tests (if you have tests)
+      - name: Run tests
+        run: |
+          cd backend && npm test || true
+          cd ../frontend && npm test || true
